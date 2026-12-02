@@ -502,6 +502,31 @@
       opacity: 0.45;
     }
 
+    .gallery-item {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 3 / 4;
+}
+
+.gallery-item img {
+  flex: 1;
+  min-height: 0;
+  height: calc(100% - 44px);
+}
+
+.gallery-caption {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 8px 10px;
+  background: rgba(245, 242, 235, 0.96);
+  border-top: 1px solid var(--gold-light);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: var(--text);
+}
     @media (max-width: 640px) {
       .gallery-grid { grid-template-columns: repeat(2, 1fr); }
     }
@@ -736,7 +761,10 @@
   <h2 class="gallery-title">Naše momenty</h2>
   <p class="gallery-subtitle">Pár našich spoločných okamihov.</p>
   <div class="gallery-grid">
-    <div class="gallery-item"><img src="galeria/zastavka.jpeg" alt="Ema a Juraj – spoločný okamih" loading="lazy" /></div>
+    <div class="gallery-item"><img src="galeria/zastavka.jpeg" alt="Ema a Juraj – spoločný okamih" loading="lazy" />
+    <img src="galeria/zastavka.jpeg" alt="Ema a Juraj – spoločný okamih" loading="lazy" />
+  <span class="gallery-caption">Zastávka</span>
+</div>
     <div class="gallery-item"><img src="galeria/moment-1.jpg" alt="Ema a Juraj – spoločný okamih" loading="lazy" /></div>
     <div class="gallery-item"><img src="galeria/moment-2.jpg" alt="Ema a Juraj – spoločný okamih" loading="lazy" /></div>
     <div class="gallery-item"><img src="galeria/moment-3.jpg" alt="Ema a Juraj – spoločný okamih" loading="lazy" /></div>
