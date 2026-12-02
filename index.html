@@ -598,6 +598,72 @@
       .countdown-num { font-size: 1.6rem; }
       .countdown-item { min-width: 44px; }
     }
+    /* Pozadie modálneho okna (Lightbox) */
+    .lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(20, 18, 15, 0.92); /* Tmavé polopriehľadné pozadie */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      padding: 24px;
+    }
+    
+    /* Keď je okno otvorené */
+    .lightbox.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    
+    /* Samotná zväčšená fotka */
+    .lightbox img {
+      max-width: 90%;
+      max-height: 80vh;
+      border: 1px solid var(--gold);
+      border-radius: 4px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      object-fit: contain;
+      transform: scale(0.95);
+      transition: transform 0.3s ease;
+    }
+    
+    .lightbox.active img {
+      transform: scale(1);
+    }
+    
+    /* Popis fotky vo veľkom okne */
+    .lightbox-caption {
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      margin-top: 16px;
+      letter-spacing: 0.05em;
+    }
+    
+    /* Krížik na zatvorenie */
+    .lightbox-close {
+      position: absolute;
+      top: 24px;
+      right: 32px;
+      font-size: 2.5rem;
+      color: var(--gold);
+      cursor: pointer;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+    
+    .lightbox-close:hover {
+      transform: scale(1.15);
+    }
+
   </style>
 </head>
 <body>
@@ -852,5 +918,53 @@
   tick();
   setInterval(tick, 1000);
 </script>
+  <div class="lightbox" id="galleryLightbox">
+  <span class="lightbox-close" id="lightboxClose">&times;</span>
+  <img src="" alt="" id="lightboxImg">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const lightbox = document.getElementById('galleryLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const closeBtn = document.getElementById('lightboxClose');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    // Otvorenie fotky po kliknutí na kartu v galérii
+    galleryItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const img = item.querySelector('img');
+        const caption = item.querySelector('.gallery-caption');
+        
+        if (img) {
+          lightboxImg.src = img.src;
+          lightboxCaption.textContent = caption ? caption.textContent : '';
+          lightbox.classList.add('active');
+        }
+      });
+    });
+
+    // Zatvorenie krížikom
+    closeBtn.addEventListener('click', () => {
+      lightbox.classList.remove('active');
+    });
+
+    // Zatvorenie kliknutím mimo fotku (na tmavé pozadie)
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        lightbox.classList.remove('active');
+      }
+    });
+
+    // Zatvorenie klávesou ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        lightbox.classList.remove('active');
+      }
+    });
+  });
+</script>
+
 </body>
 </html>
